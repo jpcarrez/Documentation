@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portail du Projet : Automatisation des Prélèvements</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Style pour la barre de défilement */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+        .content-section {
+            scroll-margin-top: 80px; /* Décalage pour l'ancre à cause du header fixe */
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <!-- Header -->
+    <header class="bg-white shadow-md fixed top-0 left-0 right-0 z-10">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div>
+                <h1 class="text-2xl font-bold text-gray-900">Projet : Automatisation des Prélèvements</h1>
+                <p class="text-sm text-gray-500">Un hub central pour le suivi du développement.</p>
+            </div>
+             <div class="text-right">
+                <p class="text-sm text-gray-600">Dernière mise à jour :</p>
+                <p class="font-semibold text-gray-900" id="last-updated"></p>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex pt-24">
+        <!-- Sidebar de Navigation -->
+        <aside class="w-1/4 h-[calc(100vh-96px)] sticky top-24 p-6 hidden md:block">
+            <nav class="space-y-4">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">Navigation</h3>
+                <a href="#journal-de-bord" class="flex items-center px-4 py-2 text-gray-700 hover:bg-gray-200 rounded-lg transition-colors">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v11.494m-5.22-6.222h10.44"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v0a2 2 0 01-2 2H3.055a1 1 0 01-1-1V12a1 1 0 011-1zM19.055 11H21a2 2 0 012 2v0a2 2 0 01-2 2h-1.945a1 1 0 01-1-1V12a1 1 0 011-1z"></path></svg>
+                    Journal de Bord
+                </a>
+                <a href="#documents-de-reference" class="flex items-center px-4 py-2 text-gray-700 hover:bg-gray-200 rounded-lg transition-colors">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    Documents de Référence
+                </a>
+                <a href="#actifs-techniques" class="flex items-center px-4 py-2 text-gray-700 hover:bg-gray-200 rounded-lg transition-colors">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l-4 4-4-4M6 16l-4-4 4-4"></path></svg>
+                    Actifs Techniques
+                </a>
+                 <a href="#protocole-de-travail" class="flex items-center px-4 py-2 text-gray-700 hover:bg-gray-200 rounded-lg transition-colors">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                    Protocole de Travail
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Contenu Principal -->
+        <main class="w-full md:w-3/4 p-6 space-y-8">
+            
+            <!-- Section Journal de Bord -->
+            <section id="journal-de-bord" class="content-section">
+                <h2 class="text-3xl font-bold mb-6 border-b pb-2">Journal de Bord</h2>
+                
+                <!-- Cartouche Qualité -->
+                <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+                    <h3 class="text-xl font-semibold mb-4">Fiche d'Identité du Document</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-left">
+                            <tbody>
+                                <tr class="border-b">
+                                    <td class="py-2 px-4 font-semibold bg-gray-50 w-1/4">Titre du Document</td>
+                                    <td class="py-2 px-4">Portail du Projet : Automatisation des Prélèvements</td>
+                                </tr>
+                                <tr class="border-b">
+                                    <td class="py-2 px-4 font-semibold bg-gray-50">Objectif</td>
+                                    <td class="py-2 px-4">Centraliser et suivre les décisions, la documentation et l'état d'avancement du projet d'automatisation des paiements.</td>
+                                </tr>
+                                <tr class="border-b">
+                                    <td class="py-2 px-4 font-semibold bg-gray-50">Résumé du Contenu</td>
+                                    <td class="py-2 px-4">Ce portail web contient le journal détaillé des sessions, les liens vers les documents de référence, les actifs techniques comme le blueprint Make, et le protocole de collaboration.</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 px-4 font-semibold bg-gray-50 align-top">Historique des Versions</td>
+                                    <td class="py-2 px-4">
+                                        <ul class="list-disc list-inside">
+                                            <li><b>Version 1.0</b> (05/08/2025) - Assistant Dev Conciergerie : Création initiale du journal de bord textuel.</li>
+                                            <li><b>Version 1.1</b> (05/08/2025) - Assistant Dev Conciergerie : Ajout de la session #3 et décision sur l'utilisation des clés API prestataires.</li>
+                                            <li><b>Version 1.2</b> (05/08/2025) - Assistant Dev Conciergerie : Ajout de la section "Répertoire des Documents" et du "Cartouche Qualité".</li>
+                                            <li><b>Version 2.0</b> (05/08/2025) - Assistant Dev Conciergerie : Migration vers ce format de portail web HTML pour une gestion centralisée et dynamique.</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Entrées du Journal -->
+                <div class="space-y-6">
+                    <!-- Session 3 -->
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <h4 class="text-lg font-semibold text-gray-900">Session #3 : Résolution des Blocages, Décision sur les Clés Secrètes et Implémentation</h4>
+                        <p class="text-sm text-gray-500 mb-4">Date : 05 août 2025</p>
+                        <div class="space-y-3 text-gray-700">
+                            <p><b>Objectif(s) :</b> Mettre en œuvre le flux de création de mandat et résoudre les blocages techniques liés aux types de comptes Stripe.</p>
+                            <div><b>Tâches Accomplies & Décisions Clés :</b>
+                                <ul class="list-disc list-inside pl-4 mt-2 space-y-2">
+                                    <li><b>Découverte du Blocage Technique :</b> Confirmation de l'impossibilité d'utiliser la clé API de la plateforme pour automatiser des comptes <b>Stripe Standard</b> (erreur <code>403 Forbidden</code>).</li>
+                                    <li><b>Contrainte Métier :</b> Les frais associés aux comptes <b>Express</b> ou <b>Custom</b> sont un obstacle.</li>
+                                    <li><b>PIVOT STRATÉGIQUE #3 (Décision Actuelle) - Utilisation des Clés Secrètes des Prestataires :</b> La décision est prise de procéder en utilisant les <b>clés API secrètes de chaque prestataire</b>, stockées dans Airtable, pour l'automatisation.</li>
+                                    <li><b>SUCCÈS & VALIDATION :</b> Le module <code>HTTP - Create Customer</code> a été <b>testé avec succès</b>, validant la faisabilité technique de la méthode.</li>
+                                    <li><b>Professionnalisation du Suivi :</b> Décision de créer une table <b>`[App_Logs]`</b> dédiée pour un suivi robuste et professionnel des actions.</li>
+                                    <li><b>Point d'Arrêt :</b> La session s'est interrompue lors de la discussion sur la mise en place de la liaison réciproque entre `[Factures]` et `[App_Logs]`.</li>
+                                </ul>
+                            </div>
+                            <div><b>Prochaines Étapes Immédiates :</b>
+                                <ol class="list-decimal list-inside pl-4 mt-2 space-y-1">
+                                    <li><b>Finaliser Airtable :</b> Créer la table `[App_Logs]` avec la structure définie.</li>
+                                    <li><b>Configurer le Logging dans Make :</b> Remplacer le module de mise à jour de la facture par un module `Airtable - Create a Record` pour créer une nouvelle entrée dans `[App_Logs]`.</li>
+                                    <li><b>Configurer l'Envoi de l'Email :</b> Ajouter un module pour envoyer au propriétaire le lien de la session de paiement.</li>
+                                    <li><b>Configurer la Branche "Mandat Existant" :</b> Développer la logique pour les paiements directs `off_session`.</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Session 2 -->
+                    <div class="bg-white rounded-lg shadow-md p-6 opacity-80">
+                         <h4 class="text-lg font-semibold text-gray-900">Session #2 : Pivot sur la Création de Mandat et Méthodologie</h4>
+                        <p class="text-sm text-gray-500 mb-4">Date : 05 août 2025</p>
+                        <ul class="list-disc list-inside space-y-2 text-gray-700">
+                            <li><b>PIVOT STRATÉGIQUE #1 - Validation du Flux "Stripe Checkout" :</b> Pour la première facture d'un nouveau prestataire, décision de générer une <b>Session Stripe Checkout</b> avec le paramètre <code>payment_intent_data[setup_future_usage]: 'off_session'</code> pour créer le mandat SEPA.</li>
+                            <li><b>Nouvelle Méthodologie :</b> Abandon de la méthode de mise à jour par "Blueprint" au profit d'une <b>construction guidée, pas à pas, directement dans l'interface de Make.com</b>.</li>
+                        </ul>
+                    </div>
+                     <!-- Session 1 -->
+                    <div class="bg-white rounded-lg shadow-md p-6 opacity-60">
+                         <h4 class="text-lg font-semibold text-gray-900">Session #1 : Architecture et Fondations</h4>
+                        <p class="text-sm text-gray-500 mb-4">Date : 02 août 2025</p>
+                        <ul class="list-disc list-inside space-y-2 text-gray-700">
+                            <li><b>Validation de l'Architecture Technique :</b> Le projet s'appuiera sur Stripe, Airtable, Make.com et Softr.</li>
+                            <li><b>Choix du Type de Compte Stripe Connect :</b> La discussion initiale s'oriente vers l'utilisation de comptes <b>Stripe Express</b> pour les prestataires.</li>
+                            <li><b>Stratégie de Sécurité Initiale :</b> La clé API secrète de la plateforme sera stockée dans le gestionnaire de connexions de Make.com.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section Documents de Référence -->
+            <section id="documents-de-reference" class="content-section">
+                <h2 class="text-3xl font-bold mb-6 border-b pb-2">Documents de Référence</h2>
+                <p class="mb-6 text-gray-600">Ces documents constituent la source de vérité pour les règles métier et la structure des données. Ils doivent être consultés avant toute modification majeure.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <h4 class="font-semibold text-lg mb-2">Structure de la Base de Données</h4>
+                        <p class="text-sm bg-gray-100 p-2 rounded-md font-mono">ALEXANDRA GESTION_ Hebergements - Airtable.pdf</p>
+                        <p class="text-gray-600 mt-2">Dictionnaire de données complet de la base Airtable. C'est la référence pour toute manipulation de données.</p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <h4 class="font-semibold text-lg mb-2">Synthèse de l'Architecture</h4>
+                        <p class="text-sm bg-gray-100 p-2 rounded-md font-mono">synthese de l'organisation a mettre en place...</p>
+                        <p class="text-gray-600 mt-2">Document stratégique qui résume les décisions clés concernant l'architecture des comptes Stripe et les flux financiers.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section Actifs Techniques -->
+            <section id="actifs-techniques" class="content-section">
+                <h2 class="text-3xl font-bold mb-6 border-b pb-2">Actifs Techniques</h2>
+                <p class="mb-6 text-gray-600">Contient les fichiers techniques exportables qui représentent l'état actuel de l'automatisation.</p>
+                 <div class="bg-white rounded-lg shadow-md p-6">
+                    <h4 class="font-semibold text-lg mb-2">Scénario d'Automatisation Make.com</h4>
+                    <p class="text-sm bg-gray-100 p-2 rounded-md font-mono">Webhook depuis Softr pour paiements (copy).blueprint (8).json</p>
+                    <p class="text-gray-600 mt-2">Fichier d'exportation du scénario Make.com. Contient la logique complète de l'automatisation. Doit être sauvegardé à la fin de chaque session.</p>
+                </div>
+            </section>
+            
+            <!-- Section Protocole de Travail -->
+            <section id="protocole-de-travail" class="content-section">
+                <h2 class="text-3xl font-bold mb-6 border-b pb-2">Protocole de Travail</h2>
+                <div class="bg-blue-50 border-l-4 border-blue-500 text-blue-800 p-6 rounded-r-lg shadow-md">
+                    <h4 class="font-semibold text-lg mb-2">Règles de Collaboration pour les Sessions Futures</h4>
+                    <ol class="list-decimal list-inside space-y-2">
+                        <li><b>Début de Session :</b> Au début de chaque nouvelle session, vous me fournirez les dernières versions des <strong>trois documents de travail</strong> (ce portail HTML, le blueprint Make, et la structure Airtable).</li>
+                        <li><b>Fin de Session :</b> À la fin de chaque session, je vous fournirai systématiquement une <strong>version mise à jour du code de ce portail HTML</strong>.</li>
+                        <li><b>Sauvegarde :</b> Je vous inviterai alors à <strong>sauvegarder ce nouveau portail</strong> et à <strong>exporter la dernière version du blueprint Make.com</strong> pour archiver notre progression.</li>
+                    </ol>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Script pour la date de mise à jour
+        document.addEventListener('DOMContentLoaded', function() {
+            const now = new Date();
+            const options = { day: '2-digit', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' };
+            document.getElementById('last-updated').textContent = new Intl.DateTimeFormat('fr-FR', options).format(now);
+
+            // Script pour le défilement fluide
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
